@@ -1,0 +1,16 @@
+Prism Alt+Tab for Windows 11 x64
+
+1. Extract the ZIP and double-click PrismAltTab.exe.
+2. Pick a theme or choose a photo. Close settings when you're ready.
+3. Hold Alt and press Tab. Type to search, then release Alt to switch.
+
+Press Esc to cancel. Ctrl+Alt+Tab opens the Windows switcher.
+Click the gear to reopen settings. Right-click the tray icon to pause or exit.
+
+For automatic startup, exit this copy and run the setup wizard from
+https://github.com/SDrifter/Prism-Alt-Tab/releases/latest
+
+The app stores settings and any chosen background under
+%LOCALAPPDATA%\PrismAltTab. Use Photo > Remove to delete the saved copy.
+
+https://github.com/SDrifter/Prism-Alt-Tab

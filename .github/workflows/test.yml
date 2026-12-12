@@ -1,0 +1,37 @@
+name: Windows checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  switcher:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Compile and check the switcher
+        run: |
+          .\Build.ps1 -Harness .\tests\CheckSwitch.cs -Main CheckSwitch
+          & "$env:LOCALAPPDATA\PrismAltTabLab\SwitchReview.exe"
+          if ($LASTEXITCODE) { throw "Switcher tests failed" }
+      - name: Check local photo import and removal
+        run: |
+          .\Build.ps1 -Harness .\tests\CheckPhotoStore.cs -Main CheckPhotoStore
+          & "$env:LOCALAPPDATA\PrismAltTabLab\SwitchReview.exe"
+          if ($LASTEXITCODE) { throw "Photo storage tests failed" }
+      - name: Render the sample views
+        run: |
+          .\Build.ps1 -Harness .\tests\RenderSamples.cs -Main RenderSamples
+          & "$env:LOCALAPPDATA\PrismAltTabLab\SwitchReview.exe" "$env:RUNNER_TEMP\samples"
+          if ($LASTEXITCODE) { throw "Sample render failed" }
+      - name: Build and verify both archives
+        run: .\Package.ps1

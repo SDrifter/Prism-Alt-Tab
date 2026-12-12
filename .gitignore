@@ -1,0 +1,19 @@
+# Keep the repository source-only. The checked-in screenshots live in docs/.
+*.exe
+*.dll
+*.pdb
+*.ico
+*.zip
+*.bak
+*.tmp
+*.user
+*.suo
+*.log
+SHA256SUMS.txt
+settings.json
+last-error.txt
+background.png
+.vs/
+bin/
+obj/
+release/

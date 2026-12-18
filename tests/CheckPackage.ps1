@@ -12,7 +12,7 @@ if(Test-Path -LiteralPath "$Destination\$setup"){
     $sums=@($sums | Where-Object {$_ -cne ($hash+'  '+$setup)})
 }
 if($sums.Count -ne $names.Count){throw 'Unexpected number of archive checksums.'}
-$shared=@('Quick Start.txt')
+$shared=@('Quick Start.txt','LICENSE','NOTICE')
 $common=@{}
 foreach($name in $names){
     $path=Join-Path $Destination $name
@@ -22,7 +22,8 @@ foreach($name in $names){
     $required=if($source){
         @('.gitignore','Program.cs','Icon.ps1','Build.ps1','Package.ps1','Install.ps1','README.md','GUIDE.md',
             'tests/CheckSwitch.cs','tests/CheckPhotoStore.cs','tests/CheckPackage.ps1','installer/Build.ps1',
-            'installer/PrismAltTab.iss','assets/showcase/switching.gif','assets/showcase/customize.gif')
+            'installer/PrismAltTab.iss','assets/showcase/switching.gif','assets/showcase/customize.gif',
+            'assets/showcase/trailer.webp')
     } else {@('PrismAltTab.exe')}
     $seen=@{}
     $zip=[IO.Compression.ZipFile]::OpenRead($path)
@@ -31,7 +32,7 @@ foreach($name in $names){
             $key=$entry.FullName
             if($seen.ContainsKey($key)){throw "Duplicate entry $key"}
             $seen[$key]=$true
-            $same=$key -cin $shared -or $key -cmatch '^(LICENSE(\.md|\.txt)?|NOTICE)$'
+            $same=$key -cin $shared
             $code=$key -cin $required -or $key -cmatch '^([A-Za-z][A-Za-z0-9]*\.cs|\.github/workflows/test\.yml|tests/[A-Za-z][A-Za-z0-9]*\.cs|docs/(compact|custom|focus|grid|layouts|photo|strip|studio|style|themes)\.png)$'
             if(!$same -and !(($source -and $code) -or (!$source -and $key -ceq 'PrismAltTab.exe'))){
                 throw "Unexpected entry $key in $name"

@@ -43,6 +43,8 @@ Name: "startup"; Description: "Start Prism Alt+Tab when I sign in"
 
 [Files]
 Source: "{#Payload}\PrismAltTab.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\LICENSE"; DestDir: "{app}"; DestName: "LICENSE.txt"; Flags: ignoreversion
+Source: "..\NOTICE"; DestDir: "{app}"; DestName: "NOTICE.txt"; Flags: ignoreversion
 
 [InstallDelete]
 ; Remove our previous startup shortcut when opting out on an update.

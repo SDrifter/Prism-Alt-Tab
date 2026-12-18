@@ -1,16 +1,20 @@
 # Prism Alt+Tab
 
-Find a window by sight or by name. Hold **Alt**, tap **Tab**, then type a few letters to narrow the list. Release **Alt** to jump straight to the window you picked.
+Prism replaces the **Windows 11** window switcher with one you can search. Hold **Alt**, tap **Tab**, then type a few letters of a window title. Release **Alt** to switch.
 
-![Prism scrolling through sample windows in Studio and filtering for Photos](assets/showcase/switching.gif)
+[**Download for Windows 11 x64**](https://github.com/SDrifter/Prism-Alt-Tab/releases/latest/download/Prism-Alt-Tab-Setup-x64.exe) · [Portable ZIP](https://github.com/SDrifter/Prism-Alt-Tab/releases/latest/download/Prism-Alt-Tab-Windows-x64.zip) · [Full guide](GUIDE.md)
+
+[![Prism in 18 seconds — search for Photos, switch between five layouts and customize themes and backgrounds](assets/showcase/trailer.webp)](https://github.com/SDrifter/Prism-Alt-Tab/raw/refs/heads/main/assets/showcase/Prism-Alt-Tab.mp4)
+
+[Download the 18-second trailer with sound](https://github.com/SDrifter/Prism-Alt-Tab/raw/refs/heads/main/assets/showcase/Prism-Alt-Tab.mp4) · MP4 · 720p · 60 fps · 5.4 MB
 
 ## 📦 Install
 
-1. Download and run [**Prism Alt+Tab Setup for Windows 11 x64**](https://github.com/SDrifter/Prism-Alt-Tab/releases/latest/download/Prism-Alt-Tab-Setup-x64.exe).
+1. Run `Prism-Alt-Tab-Setup-x64.exe`.
 2. Choose whether Prism should start when you sign in. Leave **Open Prism Alt+Tab settings** selected and click **Finish**.
 3. Pick a theme and press **Alt+Tab**. Your changes save automatically.
 
-Prefer to try it first? [Download the ZIP](https://github.com/SDrifter/Prism-Alt-Tab/releases/latest/download/Prism-Alt-Tab-Windows-x64.zip), extract it, and double-click `PrismAltTab.exe`. Both downloads are unsigned.
+For the portable version, extract the ZIP and double-click `PrismAltTab.exe`. Both builds are unsigned. [Check the SHA-256 hashes](https://github.com/SDrifter/Prism-Alt-Tab/releases/latest/download/SHA256SUMS.txt) or [build from source](GUIDE.md#develop-and-package).
 
 ## 🎨 Make it yours
 
@@ -28,6 +32,14 @@ Open **Photo → Choose photo** or drop an image into the frame. Click the part 
 
 Tap **Alt+Tab** to switch back quickly. While holding **Alt**, use **Tab**, **Shift+Tab**, the arrow keys or the scroll wheel to browse. **Esc** cancels. **Ctrl+Alt+Tab** opens the Windows switcher.
 
-Click the gear to reopen settings. To pause Prism or exit, right-click its icon in the notification area.
+Click the gear to reopen settings. To pause Prism or exit, right-click its icon in the notification area. [See a window search in action](assets/showcase/switching.gif).
 
-[Full guide and build instructions](GUIDE.md) · [Releases](https://github.com/SDrifter/Prism-Alt-Tab/releases) · [Report an issue](https://github.com/SDrifter/Prism-Alt-Tab/issues)
+## Privacy
+
+Prism uses a keyboard hook to handle Alt+Tab. It accepts search text only while the switcher is open. Window titles and previews stay on your PC. Prism has no account requirement or telemetry. [Privacy and compatibility details](GUIDE.md#privacy-and-compatibility)
+
+## License
+
+Copyright © 2026 SDrifter. Prism Alt+Tab is licensed under the [GNU General Public License, version 2 only](LICENSE) (`GPL-2.0-only`). It comes without warranty. See [NOTICE](NOTICE) for the scope of the license.
+
+[Releases](https://github.com/SDrifter/Prism-Alt-Tab/releases) · [Report an issue](https://github.com/SDrifter/Prism-Alt-Tab/issues)
